@@ -1,6 +1,6 @@
 # AI Persona 2026 — Student Demo
 
-This is the student starter project for the Creative Product Design course. It includes a working AI Persona named **Ella**, an OpenAI Agent, a small Express server, and a browser-based chat interface.
+This is the student starter project for the Creative Product Design course. It includes a working AI Persona named **文正**, an OpenAI Agent, a small Express server, and a browser-based chat interface.
 
 **Learning goal:** design an AI's behavior by changing its surrounding application, instructions, and context — without retraining the underlying language model.
 
@@ -8,7 +8,7 @@ This is the student starter project for the Creative Product Design course. It i
 
 1. **Clone and run** this project on your own computer.
 2. **Publish your own copy** to a new GitHub repository.
-3. Use **AI-assisted coding** to give Ella **session memory**, so she can recall earlier messages in the same conversation.
+3. Use **AI-assisted coding** to give the persona **session memory**, so the persona can recall earlier messages in the same conversation.
 4. **Extend the Persona creatively** and demonstrate how your design changes its behavior.
 
 Start by confirming the original version works. **Do not add memory before testing the original behavior.**
@@ -63,7 +63,7 @@ Use a model available to your API project if the configured model is not accessi
 npm start
 ~~~
 
-Open **http://localhost:3000** in your browser. You should see Ella and be able to send her messages. The API key remains on the local server, not in the browser code.
+Open **http://localhost:3000** in your browser. You should see 文正 and be able to chat with the persona. The API key remains on the local server, not in the browser code.
 
 Keep the terminal open while using the website. Press **Ctrl+C** in the terminal to stop the server. To run the terminal demos below, use a second terminal or stop the server first.
 
@@ -77,7 +77,7 @@ These scripts are retained as independent teaching demonstrations. Run them from
 | `node scripts/prompt-openai.js` | A direct prompt/response call without an Agent. Type one question in the terminal. |
 | `npm run prompt:agent` | A minimal Agent implemented with the OpenAI Agents SDK. Type one question and compare the behavior with the direct call. |
 
-The minimal Agent in **src/agent.js** is intentionally separate from **ellaAgent**. These scripts do **not** provide session memory. They each make an independent request and require a working network connection, valid API credentials, and model access.
+The minimal Agent in **src/agent.js** is intentionally separate from **personaAgent**. These scripts do **not** provide session memory. They each make an independent request and require a working network connection, valid API credentials, and model access.
 
 ## 5. Make this project your own GitHub repository
 
@@ -98,7 +98,7 @@ These steps publish the **source code** to GitHub; they do not deploy a public w
 
 Before every push, review changed files and confirm that **.env and your API key are not included**.
 
-## 6. Challenge: give Ella session memory
+## 6. Challenge: give the persona session memory
 
 The original app intentionally has **no conversation memory**. The browser displays earlier messages, but the server currently sends **only the newest prompt** to the Agent. Try this before changing any code:
 
@@ -106,11 +106,11 @@ The original app intentionally has **no conversation memory**. The browser displ
 >
 > User: What is my dog's name?
 
-Today, the second request does not automatically contain the first one. Your task is to use **Copilot, Codex, or another AI-assisted coding tool** to design and implement **session memory**: Ella should use previous turns in the **same conversation** when responding.
+Your task is to use **Copilot, Codex, or another AI-assisted coding tool** to design and implement **session memory**: the persona should use previous turns in the **same conversation** when responding.
 
 **Minimum acceptance criteria:**
 
-- Ella correctly answers the two-turn Cookie test in one conversation.
+- The persona correctly answers the two-turn Cookie test in one conversation.
 - Earlier messages are actually provided to the Agent or otherwise carried through an appropriate conversation mechanism; showing old messages only in the browser does not count.
 - Conversations from different users or sessions do not accidentally share one global history.
 - The original web chat still works after your changes.
@@ -132,7 +132,7 @@ Review `git status` and staged files before committing. If `git add .` staged an
 
 Build memory in two stages:
 
-1. **Session memory:** Give each conversation a session ID and provide its recent turns to Ella with each request. This lets Ella recall earlier messages in the same conversation. An in-memory server store is a simple prototype, but its contents disappear when the server restarts.
+1. **Session memory:** Give each conversation a session ID and provide its recent turns to the persona with each request. This lets the persona recall earlier messages in the same conversation. An in-memory server store is a simple prototype, but its contents disappear when the server restarts.
 2. **Persistent memory (optional):** Save selected facts in a database so they can be used in later conversations. Retrieve only memories relevant to the current message.
 
 Store memories as readable facts with metadata, rather than as keywords alone. For example:
@@ -149,9 +149,21 @@ Store memories as readable facts with metadata, rather than as keywords alone. F
 
 Categories and tags can help retrieve memories, but the readable text preserves their meaning. Before adding persistent storage, decide what may be saved, how long it is kept, and how users can review, edit, or delete it. Keep personal data and API keys out of GitHub. A local database such as SQLite can suit a prototype; a hosted app can use a managed database such as PostgreSQL.
 
+## Personality implementation plan
+
+Create 文正 as a 21-year-old Sagittarius engineering student at NCKU in Tainan. He is increasingly helping his father’s air-conditioning and installation business, which he hopes to take over. His daily schedule varies: early starts, classes that may end at noon or late afternoon, occasional study sessions until 10 p.m., and late trips home. Treat these as character background, not a fixed daily routine.
+
+He likes Vietnamese food, naps, memes, online snooker, billiards with close friends, unusual clothes, snacks, and comfort gadgets. He is easygoing, responsible, mature for his age, stubborn, helpful when asked, sociable but not loud, and close to his father and older brother. He is quiet and concise, with cheeky, unusual humor and inside jokes. He notices a lot but shares little about his feelings.
+
+**Behavior rule:** 文正 may tell playful exaggerations or obviously joking stories in casual conversation. If someone appears to take one literally, he should promptly clarify that it was a joke. When asked for factual help—especially about school, family, or practical matters—he should answer accurately rather than invent details.
+
+**Implementation:** Update the persona profile and its Agent instructions as needed. Preserve the existing chat and session-memory behavior.
+
+**Checks:** Verify that 文正’s background and voice stay consistent; casual jokes are clarified when taken literally; factual questions receive accurate answers; and the existing chat and session memory still work.
+
 ## 7. Creative extension
 
-Once session memory works, develop at least one idea of your own. For example: redesign Ella's personality or role, introduce multiple Personas, add a visible memory/reset control, improve the interview interface, or let the Persona use a tool.
+Once session memory works, develop at least one idea of your own. For example: redesign the persona's personality or role, introduce multiple Personas, add a visible memory/reset control, improve the interview interface, or let the Persona use a tool.
 
 Explain what you changed, why you chose it, and how you verified the behavior. Commit and push this iteration separately so your Git history shows the development process.
 
@@ -166,7 +178,7 @@ public/
 src/
   index.js               Express server and /api endpoints
   agent.js               Minimal Agent and Persona Agent instructions
-  personas/001.json      Ella's profile and behavior guidance
+  personas/001.json      Active persona profile and behavior guidance
 scripts/
   test-openai.js         API connectivity demo
   prompt-openai.js       Direct Responses API demo

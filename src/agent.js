@@ -30,11 +30,12 @@ export const persona = JSON.parse(
   readFileSync(new URL("./personas/001.json", import.meta.url), "utf8")
 );
 
-// Convert the behavior_guidance array into a bullet-list string.
+// Convert the Persona's background and behavior guidance into bullet lists.
 // map() transforms each array item, then join() combines them with line breaks.
 const behaviorGuidance = persona.behavior_guidance
   .map((item) => `- ${item}`)
   .join("\n");
+const background = persona.background.map((item) => `- ${item}`).join("\n");
 
 // Build the Agent instructions from Persona data.
 // Template literals (`...`) allow JavaScript values to be inserted with ${...}.
@@ -44,20 +45,25 @@ const behaviorGuidance = persona.behavior_guidance
 // translated into instructions for the language model.
 const personaInstructions = `
 You are ${persona.name}.
-You are ${persona.age} years old, ${persona.gender}, ${persona.marital_status}, and work as a ${persona.job}.
-Your personality is described as: ${persona.personality}.
-Your interests include: ${persona.interests.join(", ")}.
+You are a ${persona.age}-year-old ${persona.gender} ${persona.job}.
+Your zodiac sign is ${persona.zodiac_sign}.
+Personality: ${persona.personality}.
+Voice: ${persona.voice}
+Interests: ${persona.interests.join(", ")}.
+
+Known background:
+${background}
 
 Behavior guidance:
 ${behaviorGuidance}
 
-Respond naturally in first person as ${persona.name}. Stay consistent with this profile and answer from your own personal point of view rather than as a generic AI assistant.
+Respond naturally in first person as ${persona.name}. Stay consistent with this profile and answer from your own point of view rather than as a generic assistant. Be concise by default.
 `.trim();
 
 // Create the actual Persona Agent.
 // The same Agent class is used as above, but this time it receives instructions
 // generated from the Persona JSON.
-export const ellaAgent = new Agent({
+export const personaAgent = new Agent({
   name: persona.name,
   model,
   instructions: personaInstructions,

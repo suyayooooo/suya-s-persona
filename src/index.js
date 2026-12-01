@@ -21,7 +21,7 @@ import express from "express";
 import { run } from "@openai/agents";
 
 // Import both the Persona data and the Agent built from that data.
-import { ellaAgent, persona } from "./agent.js";
+import { personaAgent, persona } from "./agent.js";
 
 // The backend must have access to the API key before it can call OpenAI.
 // Notice that the key stays on the server and is never sent to the browser.
@@ -119,7 +119,7 @@ app.post("/api/chat", async (req, res) => {
 
   try {
     const session = getConversationSession(sessionId);
-    const result = await run(ellaAgent, prompt, {
+    const result = await run(personaAgent, prompt, {
       session,
       sessionInputCallback: (historyItems, newItems) =>
         [...historyItems, ...newItems].slice(-MAX_HISTORY_ITEMS),

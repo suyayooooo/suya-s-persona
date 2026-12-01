@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Illustrated persona placeholder">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dce8e7"/>
+      <stop offset="1" stop-color="#b9cfce"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="32" fill="url(#background)"/>
+  <circle cx="244" cy="72" r="28" fill="#f3d9a8" opacity=".8"/>
+  <path d="M66 290c8-65 41-99 94-99s86 34 94 99" fill="#385a64"/>
+  <path d="M119 193c8-21 22-34 41-34s33 13 41 34l-41 37z" fill="#f0bd91"/>
+  <path d="M111 111c0-42 21-68 51-68 34 0 52 27 52 68v37c0 39-23 65-52 65s-51-26-51-65z" fill="#f3c8a5"/>
+  <path d="M108 122c-8-53 15-89 59-89 44 0 60 33 51 84-10-4-18-16-21-32-14 17-44 27-85 28z" fill="#263940"/>
+  <path d="M131 131h9m39 0h9" fill="none" stroke="#394a4e" stroke-linecap="round" stroke-width="5"/>
+  <path d="M146 164c8 6 20 6 28 0" fill="none" stroke="#a65c4d" stroke-linecap="round" stroke-width="4"/>
+</svg>
